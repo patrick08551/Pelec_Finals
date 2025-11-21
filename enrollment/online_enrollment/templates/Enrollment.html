@@ -1,0 +1,149 @@
+{% extends 'base.html' %}
+{% block title %}Enrollment Form{% endblock %}
+
+{% block content %}
+<style>
+    /* ===== Dashboard Header ===== */
+    .dashboard-nav {
+        background: #0a1a40; /* dark blue */
+        padding: 15px 30px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: white;
+        box-shadow: 0 4px 12px rgba(0, 0, 50, 0.35);
+        border-radius: 8px;
+        margin-bottom: 30px;
+    }
+
+    .dashboard-nav h1 {
+        font-size: 20px;
+        font-weight: bold;
+        margin: 0;
+    }
+
+    .dashboard-nav a.logout-btn {
+        background: #1a3aa8;
+        padding: 8px 18px;
+        border-radius: 8px;
+        color: white;
+        text-decoration: none;
+        font-weight: 600;
+        transition: 0.2s;
+    }
+
+    .dashboard-nav a.logout-btn:hover {
+        background: #3385ff;
+    }
+
+    /* ===== Navigation Menu ===== */
+    nav {
+        background: linear-gradient(90deg, #0a1a40, #0d1a40);
+        padding: 15px;
+        display: flex;
+        justify-content: center;
+        gap: 25px;
+        flex-wrap: wrap;
+        box-shadow: 0 4px 10px rgba(0, 0, 50, 0.35);
+        border-radius: 8px;
+        margin-bottom: 30px;
+    }
+
+    nav a {
+        text-decoration: none;
+        color: white;
+        font-weight: 600;
+        font-size: 15px;
+        padding: 8px 15px;
+        border-radius: 8px;
+        transition: 0.25s ease-in-out;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    nav a:hover {
+        background: #1a3aa8;
+        transform: scale(1.05);
+    }
+
+    .nav-icon {
+        width: 22px;
+        height: 22px;
+        filter: brightness(0) invert(1);
+    }
+
+    /* ===== Enrollment Card Styling ===== */
+    .Enrollment_form {
+        background: #ffffff;
+        color: #0d0d14;
+        border: 2px solid #1a3aa8;
+        border-radius: 12px;
+        padding: 25px 30px;
+        margin: 10px auto;
+        max-width: 650px;
+        box-shadow: 0 4px 15px rgba(0, 0, 50, 0.2);
+        text-align: left;
+        transition: 0.2s;
+        width: 100%;
+    }
+
+    .Enrollment_form:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(0, 0, 50, 0.3);
+    }
+
+    .Enrollment_form p {
+        margin: 10px 0;
+        font-size: 15px;
+    }
+
+    /* ===== Container ===== */
+    .container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+    }
+</style>
+
+<!-- Dashboard Header -->
+<div class="dashboard-nav">
+    <h1>Lester Cutie</h1>
+    <a class="logout-btn" href="{% url 'logout_user' %}">Logout</a>
+</div>
+
+<!-- Navigation Menu -->
+<nav>
+    <a href="{% url 'StudentViews' %}">
+        <img src="https://img.icons8.com/ios-filled/50/ffffff/student-registration.png" class="nav-icon">
+        Student Info
+    </a>
+    <a href="{% url 'AddressViews' %}">
+        <img src="https://img.icons8.com/ios-filled/50/ffffff/address.png" class="nav-icon">
+        Address Info
+    </a>
+    <a href="{% url 'EnrollmentViews' %}">
+        <img src="https://img.icons8.com/ios-filled/50/ffffff/edit-property.png" class="nav-icon">
+        Enrollment Info
+    </a>
+    <a href="{% url 'PaymentViews' %}">
+        <img src="https://img.icons8.com/ios-filled/50/ffffff/money.png" class="nav-icon">
+        Payment Info
+    </a>
+</nav>
+
+<!-- Enrollment Cards -->
+<div class="container">
+    {% for x in form %}
+        <div class="Enrollment_form">
+            <p><strong>Program:</strong> {{ x.Program }}</p>
+            <p><strong>Student ID:</strong> {{ x.Student_ID }}</p>
+            <p><strong>Subject:</strong> {{ x.Subject }}</p>
+            <p><strong>Semester:</strong> {{ x.Semester }}</p>
+            <p><strong>Academic Year:</strong> {{ x.Academic_year }}</p>
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}
+

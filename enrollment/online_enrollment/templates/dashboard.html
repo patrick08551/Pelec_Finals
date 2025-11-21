@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Dashboard</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: "Poppins", sans-serif;
+        background: #f5f7fa;
+        color: #0d0d0d;
+    }
+
+    .banner {
+        width: 100%;
+        height: 180px;
+        background-image: url("https://wallpaperaccess.com/full/4295220.jpg");
+        background-size: cover;
+        background-position: center;
+        box-shadow: 0 4px 12px rgba(0, 0, 50, 0.35);
+    }
+
+    .avatar-container {
+        display: flex;
+        justify-content: center;
+        margin-top: -50px;
+        position: relative;
+    }
+
+    .avatar {
+        width: 110px;
+        height: 110px;
+        border-radius: 50%;
+        border: 5px solid white;
+        box-shadow: 0 4px 15px rgba(0, 0, 50, 0.4);
+        object-fit: cover;
+    }
+
+    nav {
+        background: linear-gradient(90deg, #0a0f24, #0d1a40);
+        padding: 20px;
+        display: flex;
+        justify-content: center;
+        gap: 35px;
+        flex-wrap: wrap;
+        box-shadow: 0 4px 10px rgba(0, 0, 50, 0.35);
+    }
+
+    nav a {
+        text-decoration: none;
+        color: #ffffff;
+        font-weight: 600;
+        font-size: 15px;
+        padding: 8px 15px;
+        border-radius: 10px;
+        transition: 0.25s ease-in-out;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    nav a:hover {
+        background: #1a3aa8;
+        transform: scale(1.05);
+    }
+
+    .nav-icon {
+        width: 22px;
+        height: 22px;
+        filter: brightness(0) invert(1);
+    }
+
+    .container {
+        text-align: center;
+        padding: 30px;
+        position: relative;
+    }
+
+    .logout-btn {
+        background: #1a3aa8;
+        color: white;
+        padding: 12px 22px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: 0.25s;
+        box-shadow: 0 4px 10px rgba(0, 0, 50, 0.3);
+        margin-bottom: 30px;
+        display: inline-block;
+    }
+
+    .logout-btn:hover {
+        background: #122a80;
+        transform: scale(1.05);
+    }
+
+    .pokemon-gallery {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+        gap: 10px;
+        justify-items: center;
+    }
+
+    .pokemon-gallery img {
+        width: 100px;
+        height: 100px;
+        border-radius: 12px;
+        box-shadow: 0 4px 10px rgba(0,0,50,0.2);
+        transition: transform 0.3s;
+    }
+
+    .pokemon-gallery img:hover {
+        transform: scale(1.2);
+    }
+</style>
+</head>
+<body>
+
+<div class="banner"></div>
+
+<div class="avatar-container">
+    <img src="https://assets.pokemon.com/assets/cms2/img/pokedex/full/143.png" class="avatar" alt="Snorlax" />
+</div>
+
+<nav>
+    <a href="{% url 'StudentViews' %}">
+        <img src="https://img.icons8.com/ios-filled/50/ffffff/student-registration.png" class="nav-icon" />
+        Student Info
+    </a>
+    <a href="{% url 'AddressViews' %}">
+        <img src="https://img.icons8.com/ios-filled/50/ffffff/address.png" class="nav-icon" />
+        Address Info
+    </a>
+    <a href="{% url 'EnrollmentViews' %}">
+        <img src="https://img.icons8.com/ios-filled/50/ffffff/edit-property.png" class="nav-icon" />
+        Enrollment Info
+    </a>
+    <a href="{% url 'PaymentViews' %}">
+        <img src="https://img.icons8.com/ios-filled/50/ffffff/money.png" class="nav-icon" />
+        Payment Info
+    </a>
+</nav>
+
+<div class="container">
+    <a class="logout-btn" href="{% url 'logout_user' %}">Logout</a>
+
+    <div class="pokemon-gallery">
+        <!-- Expanded Pokémon images -->
+        <img src="https://assets.pokemon.com/assets/cms2/img/pokedex/full/001.png" alt="Bulbasaur" loading="lazy" />
+        <img src="https://assets.pokemon.com/assets/cms2/img/pokedex/full/002.png" alt="Ivysaur" loading="lazy" />
+        <img src="https://assets.pokemon.com/assets/cms2/img/pokedex/full/003.png" alt="Venusaur" loading="lazy" />
+        <img src="https://assets.pokemon.com/assets/cms2/img/pokedex/full/004.png" alt="Charmander" loading="lazy" />
+        <img src="https://assets.pokemon.com/assets/cms2/img/pokedex/full/005.png" alt="Charmeleon" loading="lazy" />
+        <img src="https://assets.pokemon.com/assets/cms2/img/pokedex/full/006.png" alt="Charizard" loading="lazy" />
+        <img src="https://assets.pokemon.com/assets/cms2/img/pokedex/full/007.png" alt="Squirtle" loading="lazy" />
+        <img src="https://assets.pokemon.com/assets/cms2/img/pokedex/full/008.png" alt="Wartortle" loading="lazy" />
+        <img src="https://assets.pokemon.com/assets/cms2/img/pokedex/full/009.png" alt="Blastoise" loading="lazy" />
+        <img src="https://assets.pokemon.com/assets/cms2/img/pokedex/full/010.png" alt="Caterpie" loading="lazy" />
+        <!-- ... more Pokémon images -->
+        <img src="https://assets.pokemon.com/assets/cms2/img/pokedex/full/020.png" alt="Raticate" loading="lazy" />
+        <img src="https://assets.pokemon.com/assets/cms2/img/pokedex/full/025.png" alt="Pikachu" loading="lazy" />
+        <img src="https://assets.pokemon.com/assets/cms2/img/pokedex/full/039.png" alt="Jigglypuff" loading="lazy" />
+        <img src="https://assets.pokemon.com/assets/cms2/img/pokedex/full/052.png" alt="Meowth" loading="lazy" />
+        <img src="https://assets.pokemon.com/assets/cms2/img/pokedex/full/150.png" alt="Mewtwo" loading="lazy" />
+        <img src="https://assets.pokemon.com/assets/cms2/img/pokedex/full/143.png" alt="Snorlax" loading="lazy" />
+        <img src="https://assets.pokemon.com/assets/cms2/img/pokedex/full/149.png" alt="Dragonite" loading="lazy" />
+        <img src="https://assets.pokemon.com/assets/cms2/img/pokedex/full/131.png" alt="Lapras" loading="lazy" />
+        
+        <!-- Adding many more to fill -->
+        <img src="https://assets.pokemon.com/assets/cms2/img/pokedex/full/152.png" alt="Chikorita" loading="lazy" />
+        <img src="https://assets.pokemon.com/assets/cms2/img/pokedex/full/155.png" alt="Cyndaquil" loading="lazy" />
+        <img src="https://assets.pokemon.com/assets/cms2/img/pokedex/full/158.png" alt="Totodile" loading="lazy" />
+        <img src="https://assets.pokemon.com/assets/cms2/img/pokedex/full/172.png" alt="Pichu" loading="lazy" />
+        <img src="https://assets.pokemon.com/assets/cms2/img/pokedex/full/175.png" alt="Togepi" loading="lazy" />
+        <img src="https://assets.pokemon.com/assets/cms2/img/pokedex/full/179.png" alt="Mareep" loading="lazy" />
+        <img src="https://assets.pokemon.com/assets/cms2/img/pokedex/full/181.png" alt="Ampharos" loading="lazy" />
+        <img src="https://assets.pokemon.com/assets/cms2/img/pokedex/full/185.png" alt="Sudowoodo" loading="lazy" />
+        <img src="https://assets.pokemon.com/assets/cms2/img/pokedex/full/192.png" alt="Sunflora" loading="lazy" />
+        <img src="https://assets.pokemon.com/assets/cms2/img/pokedex/full/196.png" alt="Espeon" loading="lazy" />
+        <img src="https://assets.pokemon.com/assets/cms2/img/pokedex/full/197.png" alt="Umbreon" loading="lazy" />
+        <img src="https://assets.pokemon.com/assets/cms2/img/pokedex/full/245.png" alt="Suicune" loading="lazy" />
+        <img src="https://assets.pokemon.com/assets/cms2/img/pokedex/full/250.png" alt="Ho-Oh" loading="lazy" />
+        <img src="https://assets.pokemon.com/assets/cms2/img/pokedex/full/251.png" alt="Celebi" loading="lazy" />
+    </div>
+</div>
+
+</body>
+</html>
+
+
+
